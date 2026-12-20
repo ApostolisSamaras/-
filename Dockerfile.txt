@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    RESERVATIONS_DB=/data/reservations.db
+
+RUN mkdir -p /data
+COPY main.py ./main.py
+
+VOLUME ["/data"]
+
+COPY models.py storage.py service.py cli.py main.py test_app.py ./
+CMD ["python", "main.py"]
