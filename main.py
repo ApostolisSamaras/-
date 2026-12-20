@@ -93,7 +93,7 @@ class ReservationManager:
             r"\d{1,2}/\d{1,2}/\d{4}", value.strip()
         ):
             raise ValueError(
-                "Date must use slashes in DD/MM/YYYY format (for example, 5/5/2027)"
+                "Date must use slashes in D/M/YYYY format (for example, 5/5/2027)"
             )
         try:
             day, month, year = (int(part) for part in value.strip().split("/"))
@@ -328,7 +328,9 @@ class ReservationCLI:
             "A booking requires a registered customer, a date, and a start time."
         )
         customer_id = int(self._input("Customer ID (from registration): "))
-        reservation_date = self._input("Reservation date (DD/MM/YYYY format): ")
+        reservation_date = self._input(
+            "Reservation date (D/M/YYYY or DD/MM/YYYY): "
+        )
         reservation_time = self._input("Start time (HH:MM, between 10:00 and 21:00): ")
         reservation = self.manager.add_reservation(
             customer_id, reservation_date, reservation_time
@@ -405,7 +407,7 @@ class ReservationCLI:
                 return
             action = actions.get(choice)
             if action is None:
-                self._print_error("Choose a number from 0 to 7.")
+                self._print_error("Choose a number from 0 to 6.")
                 continue
             try:
                 action()
